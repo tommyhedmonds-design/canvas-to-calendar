@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas → Apple Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Canvas → Apple Calendar</h1>
+      <p class="subtitle">
+        Fetch your Canvas assignment due dates and export them as a calendar
+        file you can import or subscribe to in Apple Calendar.
+      </p>
+    </header>
+
+    <section class="card" id="setup-card">
+      <h2>1. Connect to Canvas</h2>
+      <form id="canvas-form">
+        <label for="canvas-domain">Canvas domain</label>
+        <input
+          type="text"
+          id="canvas-domain"
+          placeholder="e.g. school.instructure.com"
+          required
+        />
+
+        <label for="canvas-token">Canvas API access token</label>
+        <input
+          type="password"
+          id="canvas-token"
+          placeholder="Paste your access token"
+          required
+        />
+        <p class="hint">
+          Generate one in Canvas: <strong>Account → Settings → New Access
+          Token</strong>. Your token is stored only in your browser
+          (localStorage) and is sent only to your Canvas domain — never to
+          any third-party server.
+        </p>
+
+        <label class="checkbox">
+          <input type="checkbox" id="remember-me" checked />
+          Remember these on this device
+        </label>
+
+        <button type="submit" id="load-btn">Load Assignments</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card hidden" id="assignments-card">
+      <h2>2. Choose what to include</h2>
+      <div class="toolbar">
+        <button id="select-all-btn" type="button">Select all</button>
+        <button id="select-none-btn" type="button">Select none</button>
+        <label class="checkbox inline">
+          <input type="checkbox" id="hide-completed" />
+          Hide assignments you've already submitted
+        </label>
+      </div>
+      <div id="assignments-list"></div>
+    </section>
+
+    <section class="card hidden" id="export-card">
+      <h2>3. Export to Apple Calendar</h2>
+      <p>
+        Click below to download a <code>.ics</code> file containing the
+        selected assignments as calendar events with due-date reminders.
+      </p>
+      <button id="download-btn" type="button">Download .ics file</button>
+
+      <details class="instructions">
+        <summary>How to import into Apple Calendar (Mac)</summary>
+        <ol>
+          <li>Double-click the downloaded <code>.ics</code> file, or</li>
+          <li>
+            Open the <strong>Calendar</strong> app → File → Import → select
+            the downloaded file.
+          </li>
+          <li>Choose which calendar to add the events to and click Import.</li>
+        </ol>
+      </details>
+
+      <details class="instructions">
+        <summary>How to import into Apple Calendar (iPhone/iPad)</summary>
+        <ol>
+          <li>
+            Download the file (e.g. via Files app, or share it to your
+            device).
+          </li>
+          <li>Open the file from the Files app.</li>
+          <li>Tap "Add All" when the calendar import preview appears.</li>
+        </ol>
+      </details>
+
+      <p class="hint">
+        Since this site can't run a background server, the file is a
+        one-time snapshot. Re-run this page and download again whenever you
+        want updated due dates.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Your Canvas token never leaves your device except to talk directly
+        to your Canvas domain's API.
+        <a href="https://github.com" target="_blank" rel="noopener">View source on GitHub</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
